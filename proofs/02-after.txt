@@ -1,0 +1,10 @@
+﻿
+ RUN  v4.1.12 D:/Endeavors/Coding/Projects/OpenSource/headlamp/.worktrees/backstage-headers-array/frontend
+
+ ✓ src/helpers/addBackstageAuthHeaders.test.ts (3 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:52:36
+   Duration  3.17s (transform 504ms, setup 372ms, import 1.57s, tests 5ms, environment 940ms)
+

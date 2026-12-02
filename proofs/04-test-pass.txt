@@ -1,0 +1,12 @@
+﻿
+ RUN  v4.1.12 D:/Endeavors/Coding/Projects/OpenSource/headlamp/.worktrees/backstage-headers-array/frontend
+
+ ✓ src/helpers/addBackstageAuthHeaders.test.ts > addBackstageAuthHeaders > adds the token to a plain Record<string, string> without mutating the input 2ms
+ ✓ src/helpers/addBackstageAuthHeaders.test.ts > addBackstageAuthHeaders > adds the token to a Headers instance without mutating the input 1ms
+ ✓ src/helpers/addBackstageAuthHeaders.test.ts > addBackstageAuthHeaders > appends the token as a tuple when headers is a [name, value][] array 0ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:53:01
+   Duration  2.93s (transform 471ms, setup 363ms, import 1.37s, tests 5ms, environment 882ms)
+

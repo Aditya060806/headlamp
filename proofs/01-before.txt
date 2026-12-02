@@ -1,0 +1,35 @@
+
+ RUN  v4.1.12 D:/Endeavors/Coding/Projects/OpenSource/headlamp/.worktrees/backstage-headers-array/frontend
+
+ ❯ src/helpers/addBackstageAuthHeaders.test.ts (3 tests | 1 failed) 9ms
+     ✓ adds the token to a plain Record<string, string> without mutating the input 2ms
+     ✓ adds the token to a Headers instance without mutating the input 1ms
+     × appends the token as a tuple when headers is a [name, value][] array 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/helpers/addBackstageAuthHeaders.test.ts > addBackstageAuthHeaders > appends the token as a tuple when headers is a [name, value][] array
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/helpers/addBackstageAuthHeaders.test.ts:62:35
+     60|     const result = addBackstageAuthHeaders(input);
+     61|
+     62|     expect(Array.isArray(result)).toBe(true);
+       |                                   ^
+     63|     expect(result).toEqual([
+     64|       ['X-Existing', 'keep-me'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  19:51:37
+   Duration  3.03s (transform 487ms, setup 351ms, import 1.47s, tests 9ms, environment 908ms)
+

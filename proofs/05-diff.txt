@@ -1,0 +1,32 @@
+﻿# git diff --stat origin/main..HEAD (working tree included)
+
+ frontend/src/helpers/addBackstageAuthHeaders.ts | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+# git status --short
+
+ M frontend/src/helpers/addBackstageAuthHeaders.ts
+?? frontend/src/helpers/addBackstageAuthHeaders.test.ts
+
+# unified diff: frontend/src/helpers/addBackstageAuthHeaders.ts
+
+diff --git a/frontend/src/helpers/addBackstageAuthHeaders.ts b/frontend/src/helpers/addBackstageAuthHeaders.ts
+index e1b96a5e9..b35332bee 100644
+--- a/frontend/src/helpers/addBackstageAuthHeaders.ts
++++ b/frontend/src/helpers/addBackstageAuthHeaders.ts
+@@ -36,7 +36,14 @@ export function addBackstageAuthHeaders(headers: HeadersInit = {}): HeadersInit
+     return newHeaders;
+   }
+ 
+-  // If headers is a plain object or array, spread it and add the token
++  // HeadersInit also allows [name, value] tuple arrays. Spreading those into
++  // an object would turn the array indices into keys and drop the tuple
++  // shape, so append a new tuple to a copy instead.
++  if (Array.isArray(headers)) {
++    return [...headers, ['X-BACKSTAGE-TOKEN', token]];
++  }
++
++  // Plain Record<string, string>: spread and add the token.
+   if (typeof headers === 'object' && headers !== null) {
+     return {
+       ...headers,

@@ -1,0 +1,15 @@
+﻿// typescript/lib/lib.dom.d.ts
+// Resolved from: D:\Endeavors\Coding\Projects\OpenSource\headlamp\.worktrees\backstage-headers-array\frontend\node_modules\typescript\lib\lib.dom.d.ts
+
+// Grep: type HeadersInit (with 2 lines of surrounding context)
+
+  type HTMLOrSVGImageElement = HTMLImageElement | SVGImageElement;
+  type HTMLOrSVGScriptElement = HTMLScriptElement | SVGScriptElement;
+  type HashAlgorithmIdentifier = AlgorithmIdentifier;
+> type HeadersInit = [string, string][] | Record<string, string> | Headers;
+  type IDBValidKey = number | string | Date | BufferSource | IDBValidKey[];
+  type ImageBitmapSource = CanvasImageSource | Blob | ImageData;
+  type Int32List = Int32Array | GLint[];
+
+// Shape: HeadersInit is a union of three forms. All three must round-trip
+// through addBackstageAuthHeaders without the caller losing structure.
